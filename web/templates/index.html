@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RoboScout - FRC Match Scouting</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>RoboScout</h1>
+            <p class="subtitle">Automatic FRC Match Scouting using CV and AI</p>
+        </header>
+
+        <main>
+            <!-- Step 1: Select Game/Year -->
+            <section class="card" id="game-selection">
+                <h2>1. Select Game Year</h2>
+                <div class="button-group" id="year-buttons">
+                    {% for year in supported_years %}
+                    <button class="year-btn" data-year="{{ year }}">{{ year }}</button>
+                    {% endfor %}
+                </div>
+                <div id="game-info" class="info-box hidden"></div>
+            </section>
+
+            <!-- Step 2: Select Event -->
+            <section class="card hidden" id="event-selection">
+                <h2>2. Select Competition</h2>
+                <div class="search-box">
+                    <input type="text" id="event-search" placeholder="Search events..." />
+                </div>
+                <div id="events-list" class="list-container"></div>
+            </section>
+
+            <!-- Step 3: Select Match -->
+            <section class="card hidden" id="match-selection">
+                <h2>3. Select Match</h2>
+                <div id="match-filters" class="filter-group">
+                    <button class="filter-btn active" data-level="all">All</button>
+                    <button class="filter-btn" data-level="qm">Quals</button>
+                    <button class="filter-btn" data-level="playoff">Playoffs</button>
+                </div>
+                <div id="matches-list" class="list-container"></div>
+            </section>
+
+            <!-- Step 4: Analysis -->
+            <section class="card hidden" id="analysis-section">
+                <h2>4. Analysis</h2>
+                <div id="selected-match-info" class="info-box"></div>
+                <button id="start-analysis" class="primary-btn">Start Analysis</button>
+
+                <div id="progress-container" class="hidden">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                    <p id="progress-message">Initializing...</p>
+                </div>
+            </section>
+
+            <!-- Results -->
+            <section class="card hidden" id="results-section">
+                <h2>Results</h2>
+                <div id="results-summary"></div>
+                <div id="download-buttons" class="button-group"></div>
+            </section>
+        </main>
+
+        <footer>
+            <p>RoboScout v0.1.0 | Supports 2024 Crescendo & 2025 Reefscape</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
